@@ -1,0 +1,44 @@
+{
+  "dataset": {
+    "rows": 506,
+    "columns": 14,
+    "features": 13,
+    "train_size": 404,
+    "test_size": 102
+  },
+  "linear_regression": {
+    "test": {
+      "mse": 34.0960150636374,
+      "rmse": 5.83917931422194,
+      "mae": 3.778215906231406,
+      "r2": 0.5780523065328929
+    },
+    "cv": {
+      "mean_rmse": 4.640252492902452,
+      "std_rmse": 0.1279267691655126
+    }
+  },
+  "ann": {
+    "test": {
+      "mse": 28.116126970236742,
+      "rmse": 5.3024642356395715,
+      "mae": 3.4325112109090767,
+      "r2": 0.6520550890719221
+    },
+    "cv": {
+      "mean_rmse": 4.0551065622254,
+      "std_rmse": 0.06714894243482838
+    }
+  },
+  "comparison": {
+    "winner_test_rmse": "ANN",
+    "winner_cv_stability": "ANN",
+    "winner_overfitting_gap": "Linear Regression"
+  },
+  "plots": {
+    "predictions": "model_comparison_predictions.png",
+    "cv": "cv_comparison.png",
+    "metrics": "metrics_comparison.png",
+    "training_history": "ann_training_history.png"
+  }
+}

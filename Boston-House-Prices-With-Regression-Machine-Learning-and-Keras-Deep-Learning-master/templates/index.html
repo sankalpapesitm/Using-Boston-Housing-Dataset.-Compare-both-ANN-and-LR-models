@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boston Housing Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Model Comparison Dashboard</p>
+      <h1>Boston Housing: Linear Regression vs ANN</h1>
+      <p class="subtitle">A clear interface to compare model metrics, stability, and generated graphs.</p>
+      <div class="actions">
+        <button id="runBtn" class="btn btn-accent">Run Analysis</button>
+        <button id="refreshBtn" class="btn">Refresh</button>
+        <span id="statusBadge" class="status">Waiting for data...</span>
+      </div>
+      
+      <!-- Progress Bar Container -->
+      <div id="progressContainer" class="progress-container" style="display: none;">
+        <div class="progress-wrapper">
+          <div class="progress-bar-bg">
+            <div id="progressBar" class="progress-bar-fill"></div>
+          </div>
+          <p id="progressText" class="progress-text">Loading...</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Dataset Summary</h2>
+      <div id="datasetGrid" class="stats-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Test Metrics Comparison</h2>
+      <div id="winnerCard" class="winner-card"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Linear Regression</th>
+              <th>ANN</th>
+              <th>Better</th>
+            </tr>
+          </thead>
+          <tbody id="metricsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Cross Validation and Overfitting</h2>
+      <div id="cvCards" class="cards"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Graphs</h2>
+      <p class="graph-hint">Click on any graph to see detailed analysis</p>
+      <div id="graphGrid" class="graph-grid"></div>
+    </section>
+  </main>
+
+  <!-- Graph Details Modal -->
+  <div id="graphModal" class="graph-modal" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <img id="modalImage" alt="" class="modal-image">
+        <div id="modalDescription" class="modal-description"></div>
+      </div>
+    </div>
+  </div>
+
+  <template id="statCardTemplate">
+    <article class="card stat-card">
+      <p class="card-label"></p>
+      <p class="card-value"></p>
+    </article>
+  </template>
+
+  <template id="graphCardTemplate">
+    <article class="card graph-card" style="cursor: pointer;">
+      <h3></h3>
+      <img alt="">
+      <p class="graph-click-hint">Click to view details</p>
+    </article>
+  </template>
+
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,629 @@
+:root {
+  --bg: #f3efe6;
+  --surface: #fffdf9;
+  --text: #1a252c;
+  --muted: #5b6970;
+  --accent: #006d77;
+  --accent-2: #e76f51;
+  --ok: #2a9d8f;
+  --border: #ddd4c5;
+  --shadow: 0 14px 34px rgba(20, 24, 26, 0.11);
+  --radius: 18px;
+}
+
+/* ============= Animations ============= */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes progressFill {
+  0% { width: 0%; }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ============= Base Styles ============= */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(231, 111, 81, 0.16), transparent 36%),
+    radial-gradient(circle at 90% 20%, rgba(0, 109, 119, 0.2), transparent 32%),
+    linear-gradient(180deg, #f8f3e8 0%, #f1ebde 100%);
+  color: var(--text);
+}
+
+.hero {
+  padding: 42px 24px 30px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.2), transparent 30%),
+    linear-gradient(125deg, #005f73 0%, #0a9396 55%, #94d2bd 100%);
+  color: #fff;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+.hero-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  opacity: 0.9;
+  animation: fadeInDown 0.6s ease 0.1s both;
+}
+
+h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 860px;
+  opacity: 0.95;
+}
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #fff;
+  color: #0b7285;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s, height 0.4s;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #f77f00 0%, #e76f51 100%);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, #e76f00 0%, #d75f41 100%);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.select {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.select:hover, .select:focus {
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.status {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.92;
+  animation: pulse 1.5s infinite;
+}
+
+/* ============= Progress Bar ============= */
+.progress-container {
+  margin-top: 20px;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  animation: slideIn 0.4s ease;
+}
+
+.progress-wrapper {
+  flex: 1;
+}
+
+.progress-bar-bg {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #94d2bd 0%, #e76f51 100%);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 8px rgba(42, 157, 143, 0.6);
+}
+
+.progress-text {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ============= Container & Panels ============= */
+.container {
+  max-width: 1100px;
+  margin: 24px auto 40px;
+  padding: 0 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.panel {
+  background: linear-gradient(180deg, #fffefb 0%, #fff9f1 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  animation: fadeInUp 0.6s ease;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  color: #20424b;
+  font-size: 1.3rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+/* ============= Cards ============= */
+.card {
+  border: 1px solid #e5dece;
+  border-radius: 12px;
+  padding: 13px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(20, 25, 28, 0.08);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(20, 25, 28, 0.15);
+}
+
+.cv-card {
+  background: linear-gradient(135deg, #fff8f5 0%, #fffdfb 100%);
+  border-color: #f5ebe0;
+}
+
+.card-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.card-value {
+  margin: 8px 0 0;
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.stat-card .card-value {
+  color: var(--accent-2);
+}
+
+/* ============= Table ============= */
+.table-wrap { 
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 8px;
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-cell {
+  font-weight: 500;
+}
+
+.winner-text {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+/* ============= Winner Card ============= */
+.winner-card {
+  border: 2px solid #94d2bd;
+  background: linear-gradient(135deg, #eefcf8 0%, #e2f7f1 100%);
+  color: var(--ok);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slideIn 0.5s ease;
+}
+
+.trophy-icon {
+  font-size: 1.3rem;
+}
+
+/* ============= Graphs ============= */
+.graph-hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+  font-style: italic;
+}
+
+.graph-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.graph-card {
+  position: relative;
+  cursor: pointer !important;
+  overflow: hidden;
+}
+
+.graph-card h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #20424b;
+  font-weight: 700;
+}
+
+.graph-card img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #d9d0bf;
+  background: #faf9f6;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.graph-card img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), inset 0 0 0 2px var(--accent);
+}
+
+.graph-click-hint {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.graph-card:hover .graph-click-hint {
+  opacity: 1;
+}
+
+/* ============= Graph Modal ============= */
+.graph-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  animation: modalFadeIn 0.25s ease;
+  contain: layout style paint;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(26, 37, 44, 0.85);
+  will-change: opacity;
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  background: #fffefb;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalSlideUp 0.25s ease forwards;
+  border: none;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #fff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.modal-close:hover {
+  background: var(--accent-2);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.modal-body {
+  padding: 36px;
+  contain: content;
+  scroll-behavior: smooth;
+  will-change: scroll-position;
+}
+
+#modalTitle {
+  margin: 0 0 20px;
+  font-size: 1.6rem;
+  color: #20424b;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 12px;
+}
+
+.modal-image {
+  width: 100%;
+  max-width: 800px;
+  border-radius: 12px;
+  border: none;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: block;
+}
+
+.modal-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: rgba(42, 157, 143, 0.05);
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 3px solid var(--ok);
+}
+
+.modal-description h4 {
+  color: var(--accent);
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.modal-description p {
+  margin: 0 0 12px;
+}
+
+.modal-description li {
+  margin-bottom: 8px;
+}
+
+/* ============= Responsive Modal ============= */
+@media (max-width: 768px) {
+  .modal-content {
+    max-width: 95%;
+    max-height: 95vh;
+  }
+  
+  .modal-body {
+    padding: 24px;
+  }
+  
+  #modalTitle {
+    font-size: 1.4rem;
+  }
+  
+  .modal-description {
+    font-size: 0.9rem;
+    padding: 16px;
+  }
+}
+
+/* ============= Responsive ============= */
+@media (max-width: 680px) {
+  .panel { 
+    padding: 14px; 
+  }
+  
+  .actions {
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+  
+  .btn, .select {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+}
